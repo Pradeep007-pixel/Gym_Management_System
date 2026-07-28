@@ -1,0 +1,125 @@
+{% extends 'layout.html' %}
+
+{% block head %}
+<style>
+    .hero-section {
+        background: linear-gradient(to right, #1a2a6c, #b21f1f, #fdbb2d);
+        color: white;
+        padding: 80px 0;
+        border-radius: 10px;
+    }
+    
+    .feature-card {
+        transition: transform 0.3s;
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: #1a2a6c;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome to FitGym Management System</h1>
+        <p class="lead">Streamline your gym operations with our comprehensive management platform</p>
+        <div class="mt-4">
+            <a href="/members" class="btn btn-light btn-lg me-2">Manage Members</a>
+            <a href="/dashboard" class="btn btn-outline-light btn-lg">View Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-users feature-icon"></i>
+                <h3 class="card-title">Member Management</h3>
+                <p class="card-text">Register new members, update profiles, and manage subscription plans effortlessly.</p>
+                <a href="/members" class="btn btn-primary">Manage Members</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-clipboard-check feature-icon"></i>
+                <h3 class="card-title">Attendance Tracking</h3>
+                <p class="card-text">Track member check-ins and check-outs to monitor facility usage and attendance patterns.</p>
+                <a href="/attendance" class="btn btn-primary">Track Attendance</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card feature-card shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-user-tie feature-icon"></i>
+                <h3 class="card-title">Trainer Assignment</h3>
+                <p class="card-text">Assign trainers to members, manage training schedules, and optimize resources.</p>
+                <a href="/trainers" class="btn btn-primary">Manage Trainers</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h3 class="card-title mb-0">Quick Actions</h3>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="/members" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user-plus me-2"></i>Register New Member
+                    </a>
+                    <a href="/attendance" class="list-group-item list-group-item-action">
+                        <i class="fas fa-clipboard-check me-2"></i>Record Attendance
+                    </a>
+                    <a href="/plans" class="list-group-item list-group-item-action">
+                        <i class="fas fa-tags me-2"></i>Manage Subscription Plans
+                    </a>
+                    <a href="/trainers" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user-tie me-2"></i>Add New Trainer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h3 class="card-title mb-0">System Benefits</h3>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>Streamlined member registration and management
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>Automated attendance tracking system
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>Efficient trainer assignment and scheduling
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>Comprehensive reporting and analytics
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>User-friendly interface with responsive design
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,198 @@
+{% extends 'layout.html' %}
+
+{% block head %}
+<style>
+    .search-container {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .trainer-card {
+        transition: transform 0.3s;
+    }
+    
+    .trainer-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .trainer-specialty {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        background-color: #e9ecef;
+        border-radius: 20px;
+        font-size: 0.8rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Trainers Management</h1>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#trainerModal">
+        <i class="fas fa-plus me-1"></i>Add New Trainer
+    </button>
+</div>
+
+<div class="search-container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search by name, specialty or email...">
+                <button class="btn btn-outline-secondary" type="button" id="searchBtn">Search</button>
+                <button class="btn btn-outline-danger" type="button" id="clearBtn">Clear</button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="d-flex justify-content-md-end mt-3 mt-md-0">
+                <select class="form-select w-auto" id="specialtyFilter">
+                    <option value="">All Specialties</option>
+                    <!-- Specialty options will be populated by JavaScript -->
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="trainersContainer">
+    <!-- Trainers will be loaded here by JavaScript -->
+    <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Loading trainers...</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <p id="trainerCount" class="text-muted">Total: 0 trainers</p>
+    <nav aria-label="Page navigation">
+        <ul class="pagination" id="trainersPagination">
+            <!-- Pagination will be handled by JavaScript -->
+        </ul>
+    </nav>
+</div>
+
+<!-- Trainer Modal (Add/Edit) -->
+<div class="modal fade" id="trainerModal" tabindex="-1" aria-labelledby="trainerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="trainerModalLabel">Add New Trainer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="trainerForm">
+                    <input type="hidden" id="trainerId">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="trainerName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="trainerName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="trainerEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="trainerEmail" required>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="trainerPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="trainerPhone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="trainerHireDate" class="form-label">Hire Date</label>
+                            <input type="date" class="form-control" id="trainerHireDate" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="trainerSpecialty" class="form-label">Specialty</label>
+                        <input type="text" class="form-control" id="trainerSpecialty" required>
+                        <small class="form-text text-muted">Examples: Strength Training, Yoga, Cardio, Nutrition, etc.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="trainerBio" class="form-label">Bio</label>
+                        <textarea class="form-control" id="trainerBio" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveTrainerBtn">Save Trainer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Action</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmationMessage">Are you sure you want to delete this trainer?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmActionBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Trainer Details Modal -->
+<div class="modal fade" id="trainerDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Trainer Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h4 id="detailTrainerName"></h4>
+                        <p class="text-muted mb-2" id="detailTrainerSpecialty"></p>
+                        
+                        <div class="mb-3">
+                            <i class="fas fa-envelope me-2"></i><span id="detailTrainerEmail"></span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-phone me-2"></i><span id="detailTrainerPhone"></span>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-alt me-2"></i>Hired on <span id="detailTrainerHireDate"></span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6>Bio:</h6>
+                            <p id="detailTrainerBio"></p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">Current Assignments</h6>
+                                <p id="assignmentCount" class="text-center"></p>
+                                <div id="membersList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="editTrainerFromDetailsBtn">Edit Trainer</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/trainers.js') }}"></script>
+{% endblock %}
